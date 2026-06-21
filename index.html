@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkrapPH - Ecosystem for Equity</title>
+  <!-- Google Fonts & Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- ==========================================
+       SMARTPHONE EMULATOR FRAME
+       ========================================== -->
+  <div class="device-container">
+    <!-- Notch -->
+    <div class="device-notch"></div>
+    
+    <!-- Status Bar -->
+    <div class="device-status-bar">
+      <span class="status-time" id="status-time">09:41</span>
+      <div class="status-right">
+        <i data-lucide="signal" style="width:14px;height:14px;"></i>
+        <i data-lucide="wifi" style="width:14px;height:14px;"></i>
+        <i data-lucide="battery" style="width:18px;height:18px;"></i>
+      </div>
+    </div>
+
+    <!-- SCREENS VIEWPORT -->
+    <div class="screens-viewport">
+
+      <!-- ==========================================
+           SCREEN 1: LOGIN/SIGNUP VIEW
+           ========================================== -->
+      <div id="screen-login" class="screen active">
+        <div class="login-top">
+          <div class="brand-title">SkrapPH</div>
+          <div class="brand-subtitle">Ecosystem for Equity</div>
+        </div>
+        
+        <div>
+          <div class="login-card">
+            <!-- Auth Alerts -->
+            <div id="auth-alert" class="auth-alert" style="display: none;"></div>
+
+            <!-- Login Container -->
+            <div id="login-form-container">
+              <form id="login-form" onsubmit="event.preventDefault(); handleLogin();">
+                <div class="form-group">
+                  <div class="input-container">
+                    <i data-lucide="mail"></i>
+                    <input type="text" class="input-field" id="login-email" placeholder="Email or Phone" required>
+                  </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                  <div class="input-container">
+                    <i data-lucide="lock"></i>
+                    <input type="password" class="input-field" id="login-password" placeholder="Password" required>
+                    <i data-lucide="eye" class="input-toggle-pwd" onclick="togglePasswordVisibility('login-password')"></i>
+                  </div>
+                </div>
+                
+                <!-- Login Button (matches Image 1: Green fill, white arrow-in icon) -->
+                <button type="submit" class="btn btn-primary" style="margin-bottom: 12px;">
+                  <i data-lucide="log-in" style="width:20px;height:20px;"></i> Log In
+                </button>
+                
+                <!-- Register Button (matches Image 1: Blue outline, user-plus icon) -->
+                <button type="button" class="btn btn-outline-blue" onclick="toggleAuthMode('register')">
+                  <i data-lucide="user-plus" style="width:20px;height:20px;"></i> Create New Account
+                </button>
+              </form>
+            </div>
+
+            <!-- Register Container -->
+            <div id="register-form-container" style="display: none;">
+              <form id="register-form" onsubmit="event.preventDefault(); handleRegister();">
+                <div class="form-group">
+                  <div class="input-container">
+                    <i data-lucide="user"></i>
+                    <input type="text" class="input-field" id="register-name" placeholder="Full Name" required>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div class="input-container">
+                    <i data-lucide="mail"></i>
+                    <input type="email" class="input-field" id="register-email" placeholder="Email Address" required>
+                  </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                  <div class="input-container">
+                    <i data-lucide="lock"></i>
+                    <input type="password" class="input-field" id="register-password" placeholder="Password" required>
+                    <i data-lucide="eye" class="input-toggle-pwd" onclick="togglePasswordVisibility('register-password')"></i>
+                  </div>
+                </div>
+                
+                <!-- Sign Up Button -->
+                <button type="submit" class="btn btn-primary" style="margin-bottom: 12px;">
+                  <i data-lucide="user-plus" style="width:20px;height:20px;"></i> Sign Up
+                </button>
+                
+                <!-- Back to Login Button -->
+                <button type="button" class="btn btn-outline-blue" onclick="toggleAuthMode('login')">
+                  <i data-lucide="log-in" style="width:20px;height:20px;"></i> Back to Login
+                </button>
+              </form>
+            </div>
+            
+            <div class="divider">Or continue with</div>
+            
+            <div class="social-login-row">
+              <button class="social-btn" onclick="handleSocialLoginSim('Google')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                  <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                  <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l3.66-2.85z" fill="#FBBC05"/>
+                  <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.85c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                </svg>
+              </button>
+              <button class="social-btn" onclick="handleSocialLoginSim('Facebook')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" fill="#1877F2"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="login-footer-text">
+            By signing in, you agree to our <a href="#" onclick="alert('Terms of Service')">Terms of Service</a> and <a href="#" onclick="alert('Privacy Policy')">Privacy Policy</a>.
+          </div>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           SCREEN 2: HOME VIEW
+           ========================================== -->
+      <div id="screen-home" class="screen">
+        <!-- Header -->
+        <header class="app-header">
+          <div class="header-profile" onclick="navigateTo('account')" id="header-profile-home"></div>
+          <div class="header-logo">SkrapPH</div>
+          <div class="header-notification has-badge" onclick="alert('You have a scheduled pickup tomorrow!')">
+            <i data-lucide="bell" style="width:20px;height:20px;"></i>
+          </div>
+        </header>
+
+        <div class="screen-content">
+          <!-- Welcome message -->
+          <div class="home-welcome-section">
+            <h1 id="welcome-name">Hello, Juan!</h1>
+            <p>Ready to make an impact today?</p>
+          </div>
+
+          <!-- Impact Card (matches Image 2: green gradient, leaf icon overlay) -->
+          <div class="impact-card">
+            <div class="impact-label">Your Impact</div>
+            <div class="impact-value" id="impact-cash">₱4,250.00</div>
+            <div class="impact-sub" id="impact-weight">124kg Waste Diverted</div>
+            <div class="impact-leaf-icon">
+              <i data-lucide="leaf"></i>
+            </div>
+          </div>
+
+          <!-- Log Recyclables Card (matches Image 2: green icon, text labels, chevron arrow) -->
+          <div class="log-action-card" onclick="navigateTo('logger')">
+            <div class="action-card-left">
+              <div class="action-icon-wrapper">
+                <i data-lucide="plus-square" style="width:24px;height:24px;"></i>
+              </div>
+              <div class="action-card-info">
+                <h3>Log My Recyclables</h3>
+                <p>Instant weight & value estimation</p>
+              </div>
+            </div>
+            <i data-lucide="chevron-right" class="action-card-arrow"></i>
+          </div>
+
+          <!-- Quick Action Grid (matches Image 2) -->
+          <div class="home-grid">
+            <div class="grid-card" onclick="openMapModal()">
+              <div class="grid-icon-circle map">
+                <i data-lucide="map-pin"></i>
+              </div>
+              <div class="grid-card-title">Find Nearby Shops</div>
+            </div>
+            <div class="grid-card" onclick="navigateTo('schedule')">
+              <div class="grid-icon-circle calendar">
+                <i data-lucide="calendar"></i>
+              </div>
+              <div class="grid-card-title">Schedule Pickup</div>
+            </div>
+          </div>
+
+          <!-- Market Rates Section (matches Image 2) -->
+          <div class="section-header-row">
+            <div class="section-title">Market Rates</div>
+            <span class="section-link" onclick="navigateTo('markets')">View All</span>
+          </div>
+
+          <!-- Horizontal scroll of market items -->
+          <div class="rates-scroll-row">
+            <!-- Rate Card 1 -->
+            <div class="rate-card" onclick="navigateTo('markets')">
+              <span class="rate-trend-badge up">
+                <i data-lucide="trending-up" style="width:10px;height:10px;"></i> 2%
+              </span>
+              <div class="rate-icon plastic">
+                <i data-lucide="recycle"></i>
+              </div>
+              <div class="rate-material">Plastic (PET)</div>
+              <div class="rate-price">₱18.50/kg</div>
+            </div>
+            <!-- Rate Card 2 -->
+            <div class="rate-card" onclick="navigateTo('markets')">
+              <span class="rate-trend-badge down">
+                <i data-lucide="trending-down" style="width:10px;height:10px;"></i> 0.5%
+              </span>
+              <div class="rate-icon copper">
+                <i data-lucide="cpu"></i>
+              </div>
+              <div class="rate-material">Copper</div>
+              <div class="rate-price">₱340.00/kg</div>
+            </div>
+            <!-- Rate Card 3 -->
+            <div class="rate-card" onclick="navigateTo('markets')">
+              <span class="rate-trend-badge up">
+                <i data-lucide="trending-up" style="width:10px;height:10px;"></i> 1.2%
+              </span>
+              <div class="rate-icon" style="color:#5F6368;">
+                <i data-lucide="archive"></i>
+              </div>
+              <div class="rate-material">Cardboard</div>
+              <div class="rate-price">₱4.25/kg</div>
+            </div>
+          </div>
+
+          <!-- Monthly Goal Card (matches Image 2) -->
+          <div class="goal-card">
+            <div class="goal-title">Monthly Goal</div>
+            <div class="goal-metric-row">
+              <span class="goal-name">Waste Diversion</span>
+              <span class="goal-percentage" id="goal-pct">75%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-bar" id="goal-progress-bar" style="width: 75%;"></div>
+            </div>
+            <div class="goal-message" id="goal-badge-msg">
+              You're 12kg away from your Bronze badge!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           FLOW: RECYCLABLES LOGGER VIEW
+           ========================================== -->
+      <div id="screen-logger" class="screen">
+        <div class="back-header">
+          <div class="back-btn" onclick="navigateTo('home')">
+            <i data-lucide="arrow-left"></i>
+          </div>
+          <div class="back-header-title">Log Recyclables</div>
+        </div>
+
+        <div class="screen-content" style="padding-bottom: 20px;">
+          <!-- Material Selector -->
+          <div class="schedule-group">
+            <span class="schedule-label">1. Select Material</span>
+            <div class="selector-grid">
+              <div class="selector-item selected" onclick="selectLogMaterial('pet', this)">
+                <div class="selector-item-icon" style="color:var(--primary-color);"><i data-lucide="recycle"></i></div>
+                <div class="selector-item-name">PET Bottles</div>
+              </div>
+              <div class="selector-item" onclick="selectLogMaterial('aluminum', this)">
+                <div class="selector-item-icon" style="color:#B06000;"><i data-lucide="activity"></i></div>
+                <div class="selector-item-name">Alum Cans</div>
+              </div>
+              <div class="selector-item" onclick="selectLogMaterial('cardboard', this)">
+                <div class="selector-item-icon" style="color:#64748B;"><i data-lucide="package"></i></div>
+                <div class="selector-item-name">Cardboard</div>
+              </div>
+              <div class="selector-item" onclick="selectLogMaterial('copper', this)">
+                <div class="selector-item-icon" style="color:#D93025;"><i data-lucide="cpu"></i></div>
+                <div class="selector-item-name">Copper</div>
+              </div>
+              <div class="selector-item" onclick="selectLogMaterial('paper', this)">
+                <div class="selector-item-icon" style="color:#1A73E8;"><i data-lucide="file-text"></i></div>
+                <div class="selector-item-name">White Paper</div>
+              </div>
+              <div class="selector-item" onclick="selectLogMaterial('glass', this)">
+                <div class="selector-item-icon" style="color:#0E5C2C;"><i data-lucide="glass-water"></i></div>
+                <div class="selector-item-name">Glass</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Weight Slider & Estimation -->
+          <div class="logger-weight-card card">
+            <span class="schedule-label" style="text-align: left;">2. Estimate Weight</span>
+            <div class="weight-display-val"><span id="log-weight-val">10</span> kg</div>
+            
+            <input type="range" class="weight-slider-input" id="log-weight-slider" min="1" max="100" value="10" oninput="updateLogWeight(this.value)">
+            
+            <div class="slider-labels-row">
+              <span>1 kg</span>
+              <span>50 kg</span>
+              <span>100 kg</span>
+            </div>
+
+            <div class="estimation-box" style="margin-top: 16px; margin-bottom: 0;">
+              <span class="estimation-label">Est. Rate:</span>
+              <span class="estimation-price" id="log-est-rate">₱18.50/kg</span>
+            </div>
+            <div class="estimation-box" style="margin-top: 8px; margin-bottom: 0; background-color:#EDF7F1;">
+              <span class="estimation-label">Est. Value:</span>
+              <span class="estimation-price" id="log-est-payout" style="font-size:24px;">₱185.00</span>
+            </div>
+            
+            <button class="btn btn-primary" style="margin-top:16px; height:42px; font-size:14px;" onclick="addItemToLogCart()">
+              <i data-lucide="plus-circle" style="width:16px;height:16px;"></i> Add to Log Draft
+            </button>
+          </div>
+
+          <!-- Cart logs (items drafted) -->
+          <div class="log-cart card" id="log-cart-section" style="display: none;">
+            <div class="log-cart-title">Log Draft Items</div>
+            <div class="cart-items-list" id="cart-items-list">
+              <!-- Dynamically populated -->
+            </div>
+            <div class="cart-summary-total">
+              <span>Total Draft Value:</span>
+              <span class="cart-total-price" id="cart-total-price">₱0.00</span>
+            </div>
+          </div>
+
+          <button id="btn-logger-next" class="btn btn-primary" style="margin-top: 10px;" onclick="handleLoggerNext()" disabled>
+            Schedule Pickup for Draft
+          </button>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           FLOW: SCHEDULE PICKUP VIEW
+           ========================================== -->
+      <div id="screen-schedule" class="screen">
+        <div class="back-header">
+          <div class="back-btn" onclick="navigateTo('logger')">
+            <i data-lucide="arrow-left"></i>
+          </div>
+          <div class="back-header-title">Schedule Pickup</div>
+        </div>
+
+        <div class="screen-content">
+          <!-- Address Section -->
+          <div class="schedule-group">
+            <label class="schedule-label" for="schedule-address">Pickup Location</label>
+            <div class="input-container">
+              <i data-lucide="map-pin"></i>
+              <input type="text" class="input-field" id="schedule-address" value="123 Molave St, Brgy. Central, QC">
+            </div>
+          </div>
+
+          <!-- Date Picker Grid -->
+          <div class="schedule-group">
+            <span class="schedule-label">Select Date</span>
+            <div class="date-selector-row" id="schedule-date-row">
+              <!-- Dynamically generated days -->
+            </div>
+          </div>
+
+          <!-- Time Picker Slots -->
+          <div class="schedule-group">
+            <span class="schedule-label">Select Time Slot</span>
+            <div class="time-slots-grid">
+              <div class="time-slot selected" onclick="selectTimeSlot('10:00 AM', this)">
+                Morning (10:00 AM)
+              </div>
+              <div class="time-slot" onclick="selectTimeSlot('2:00 PM', this)">
+                Afternoon (2:00 PM)
+              </div>
+              <div class="time-slot" onclick="selectTimeSlot('4:30 PM', this)">
+                Late Afternoon (4:30 PM)
+              </div>
+              <div class="time-slot" onclick="selectTimeSlot('6:00 PM', this)">
+                Evening (6:00 PM)
+              </div>
+            </div>
+          </div>
+
+          <!-- Collector Info Pre-match -->
+          <div class="collector-card" style="margin-top: 20px;">
+            <div class="collector-left">
+              <div class="collector-avatar">
+                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=150&q=80" alt="Kuya Ben Photo">
+                <div class="collector-status-indicator"></div>
+              </div>
+              <div class="collector-info">
+                <h4>Kuya Ben</h4>
+                <div class="collector-rating-row">
+                  <i data-lucide="star" style="width:12px;height:12px;fill:#FBBC05;"></i>
+                  <span>4.9 (120+ Pickups)</span>
+                </div>
+              </div>
+            </div>
+            <span style="font-size:10px; font-weight:700; color:var(--primary-color); background-color:var(--primary-light); padding:4px 8px; border-radius:6px;">Auto-Matched</span>
+          </div>
+
+          <button class="btn btn-primary" style="margin-top:24px;" onclick="confirmPickupSchedule()">
+            Confirm Schedule
+          </button>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           SCREEN 3: PICKUP CONFIRMATION SCREEN
+           ========================================== -->
+      <div id="screen-confirm" class="screen">
+        <header class="app-header">
+          <div class="header-logo" style="margin-left:auto; margin-right:auto;">SkrapPH</div>
+          <div class="header-notification" onclick="navigateTo('home')">
+            <i data-lucide="home" style="width:20px;height:20px;"></i>
+          </div>
+        </header>
+
+        <div class="screen-content">
+          <!-- Header Status -->
+          <div class="confirm-status-wrapper">
+            <div class="confirm-success-circle">
+              <i data-lucide="check"></i>
+            </div>
+            <h2 class="confirm-title">Pickup Scheduled!</h2>
+            <p class="confirm-desc">Your collection request has been confirmed. A professional scrap partner is on their way.</p>
+          </div>
+
+          <!-- Scheduled For -->
+          <div class="detail-card">
+            <div class="detail-card-icon" style="background-color:#E8F0FE; color:#1A73E8;">
+              <i data-lucide="calendar"></i>
+            </div>
+            <div class="detail-card-info">
+              <div class="detail-label">Scheduled For</div>
+              <div class="detail-value" id="confirm-datetime-val">Tuesday, Oct 24, 10:00 AM</div>
+            </div>
+          </div>
+
+          <!-- Payout Projection (Matches image 3 green styling) -->
+          <div class="payout-card">
+            <div class="payout-label">Estimated Payout</div>
+            <div class="payout-amount" id="confirm-payout-val">₱450.00 - ₱520.00</div>
+            <div class="payout-notice">
+              <i data-lucide="info" style="width:12px;height:12px;"></i>
+              Final price determined after weighing.
+            </div>
+          </div>
+
+          <!-- Collector (Matches image 3 card with rating and chat) -->
+          <div class="collector-card">
+            <div class="collector-left">
+              <div class="collector-avatar">
+                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=150&q=80" alt="Kuya Ben">
+                <div class="collector-status-indicator"></div>
+              </div>
+              <div class="collector-info">
+                <h4>Kuya Ben</h4>
+                <div class="collector-rating-row">
+                  <i data-lucide="star" style="width:12px;height:12px;fill:#FBBC05;"></i>
+                  <span>4.9 (120+ Pickups)</span>
+                </div>
+              </div>
+            </div>
+            <div class="collector-chat-btn" onclick="openChatWithCollector()">
+              <i data-lucide="message-square" style="width:18px;height:18px;"></i>
+            </div>
+          </div>
+
+          <!-- Pickup Location -->
+          <div class="detail-card">
+            <div class="detail-card-icon" style="background-color:#FFF2E0; color:#B06000;">
+              <i data-lucide="smartphone"></i>
+            </div>
+            <div class="detail-card-info">
+              <div class="detail-label">Pickup Location</div>
+              <div class="detail-value" id="confirm-address-val">123 Molave St, Brgy. Central, QC</div>
+            </div>
+          </div>
+
+          <!-- Confirm buttons -->
+          <button class="btn btn-primary" style="margin-top: 12px; margin-bottom: 12px;" onclick="navigateTo('history')">
+            View My Pickups
+          </button>
+          <button class="btn btn-outline-blue" style="margin-bottom: 20px;" onclick="navigateTo('home')">
+            Back to Home
+          </button>
+
+          <!-- Quick Tip (Matches image 3 alert at bottom) -->
+          <div class="tip-card">
+            <div class="tip-header">
+              <i data-lucide="leaf" style="width:14px;height:14px;"></i>
+              Quick Tip
+            </div>
+            <div class="tip-body">
+              Sorting your plastics and paper beforehand helps Kuya Ben process your request faster and ensures you get the best value for your scrap!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           SCREEN 4: MARKETS VIEW
+           ========================================== -->
+      <div id="screen-markets" class="screen">
+        <header class="app-header">
+          <div class="header-profile" onclick="navigateTo('account')" id="header-profile-markets"></div>
+          <div class="header-logo">SkrapPH</div>
+          <div class="header-notification" onclick="navigateTo('home')">
+            <i data-lucide="bell" style="width:20px;height:20px;"></i>
+          </div>
+        </header>
+
+        <div class="screen-content">
+          <!-- Search Bar -->
+          <div class="search-container">
+            <div class="search-bar">
+              <i data-lucide="search"></i>
+              <input type="text" class="search-input" id="market-search" placeholder="Search materials..." oninput="filterMarkets()">
+            </div>
+          </div>
+
+          <!-- Category Chips -->
+          <div class="chips-row">
+            <button class="chip active" onclick="filterCategory('all', this)">All</button>
+            <button class="chip" onclick="filterCategory('metals', this)">Metals</button>
+            <button class="chip" onclick="filterCategory('plastics', this)">Plastics</button>
+            <button class="chip" onclick="filterCategory('paper', this)">Paper</button>
+          </div>
+
+          <!-- List Header -->
+          <div class="market-list-header">
+            <div class="market-live-indicator">
+              <span class="live-dot"></span>
+              Live Market Prices
+            </div>
+            <span style="color:var(--neutral-muted);">Updated 2m ago</span>
+          </div>
+
+          <!-- Market Item List -->
+          <div class="market-items-container" id="market-items-list">
+            <!-- Dynamically populated from JS -->
+          </div>
+
+          <!-- Promo Banner (Matches image 4) -->
+          <div class="promo-banner">
+            <h3 class="promo-title">Weekend Surge Expected</h3>
+            <p class="promo-desc">Plastics and Aluminum are projected to increase by 5% this coming Saturday. Schedule your drops now!</p>
+            <button class="promo-btn" onclick="openAnalyticsModal()">View Analytics</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           SCREEN 5: HISTORY VIEW
+           ========================================== -->
+      <div id="screen-history" class="screen">
+        <header class="app-header">
+          <div class="header-profile" onclick="navigateTo('account')" id="header-profile-history"></div>
+          <div class="header-logo">SkrapPH</div>
+          <div class="header-notification" onclick="navigateTo('home')">
+            <i data-lucide="bell" style="width:20px;height:20px;"></i>
+          </div>
+        </header>
+
+        <div class="screen-content">
+          <div class="home-welcome-section">
+            <h1>Transaction History</h1>
+            <p>Track your payouts and diverted waste</p>
+          </div>
+
+          <!-- Active Pickups -->
+          <div class="history-section-title">Active Requests</div>
+          <div class="history-list" id="history-active-list">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Completed History -->
+          <div class="history-section-title">Completed Drops</div>
+          <div class="history-list" id="history-completed-list">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           SCREEN 6: ACCOUNT/PROFILE VIEW
+           ========================================== -->
+      <div id="screen-account" class="screen">
+        <header class="app-header">
+          <div class="header-logo" style="margin-left:auto; margin-right:auto;">SkrapPH</div>
+          <div class="header-notification" onclick="navigateTo('home')">
+            <i data-lucide="home" style="width:20px;height:20px;"></i>
+          </div>
+        </header>
+
+        <div class="screen-content">
+          <!-- Profile Header -->
+          <div class="account-profile-header">
+            <div class="account-avatar" id="account-avatar-main"></div>
+            <div class="account-name" id="account-name-val">Juan Dela Cruz</div>
+            <div class="account-badge-indicator">
+              <i data-lucide="award" style="width:14px;height:14px;"></i>
+              Bronze Level
+            </div>
+          </div>
+
+          <!-- Environmental Stats -->
+          <div class="account-stats-row">
+            <div class="stat-item">
+              <div class="stat-val" id="stat-diverted">124 kg</div>
+              <div class="stat-lbl">Waste Saved</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-val" id="stat-co2">186 kg</div>
+              <div class="stat-lbl">CO₂ Reduced</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-val" id="stat-payout">₱4,250</div>
+              <div class="stat-lbl">Total Earned</div>
+            </div>
+          </div>
+
+          <!-- Badges / Achievements -->
+          <div class="goal-card" style="margin-top:0; margin-bottom:20px;">
+            <div class="section-title" style="margin-bottom:12px;">Badges Earned</div>
+            <div style="display:flex; gap:16px; justify-content:center;">
+              <div style="text-align:center; opacity:0.3; transition: opacity var(--transition-fast);" id="badge-gold">
+                <div style="width:50px; height:50px; border-radius:50%; background-color:#FFD700; color:white; display:flex; align-items:center; justify-content:center; margin:0 auto 4px auto; font-size:22px;">🥇</div>
+                <div style="font-size:10px; font-weight:700;">Gold Diverter</div>
+              </div>
+              <div style="text-align:center; opacity:0.3; transition: opacity var(--transition-fast);" id="badge-silver">
+                <div style="width:50px; height:50px; border-radius:50%; background-color:#C0C0C0; color:white; display:flex; align-items:center; justify-content:center; margin:0 auto 4px auto; font-size:22px;">🥈</div>
+                <div style="font-size:10px; font-weight:700;">Silver Diverter</div>
+              </div>
+              <div style="text-align:center; opacity:1;" id="badge-bronze">
+                <div style="width:50px; height:50px; border-radius:50%; background-color:#CD7F32; color:white; display:flex; align-items:center; justify-content:center; margin:0 auto 4px auto; font-size:22px; box-shadow:0 4px 8px rgba(205,127,50,0.3);">🥉</div>
+                <div style="font-size:10px; font-weight:700;">Bronze Badge</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Settings Menus -->
+          <div class="settings-menu">
+            <div class="settings-item" onclick="alert('Profile editor matches simulated local values.')">
+              <div class="settings-item-left">
+                <i data-lucide="user"></i>
+                <span>Edit Profile</span>
+              </div>
+              <i data-lucide="chevron-right" class="settings-item-arrow"></i>
+            </div>
+            <div class="settings-item" onclick="alert('Edit address matches simulated scheduler pre-fills.')">
+              <div class="settings-item-left">
+                <i data-lucide="home"></i>
+                <span>Manage Addresses</span>
+              </div>
+              <i data-lucide="chevron-right" class="settings-item-arrow"></i>
+            </div>
+            <div class="settings-item" onclick="alert('Simulated Notification settings')">
+              <div class="settings-item-left">
+                <i data-lucide="bell"></i>
+                <span>Notifications</span>
+              </div>
+              <i data-lucide="chevron-right" class="settings-item-arrow"></i>
+            </div>
+          </div>
+
+          <div class="settings-menu" style="margin-bottom: 30px;">
+            <div class="settings-item" onclick="handleLogout()" style="color:var(--accent-red);">
+              <div class="settings-item-left" style="color:var(--accent-red);">
+                <i data-lucide="log-out"></i>
+                <span>Log Out</span>
+              </div>
+              <i data-lucide="chevron-right" class="settings-item-arrow"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /screens-viewport -->
+
+    <!-- ==========================================
+         INTERACTIVE OVERLAY: CHAT MODAL
+         ========================================== -->
+    <div id="chat-modal" class="modal-overlay" onclick="closeChatOnOverlayClick(event)">
+      <div class="chat-modal-content">
+        <div class="chat-header">
+          <div class="chat-header-left">
+            <div class="collector-avatar" style="width:34px; height:34px;">
+              <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=150&q=80" alt="Kuya Ben">
+              <div class="collector-status-indicator"></div>
+            </div>
+            <div>
+              <h4 style="font-size:13px; font-weight:700;">Kuya Ben</h4>
+              <span style="font-size:9px; color:#34A853; font-weight:700;">Online</span>
+            </div>
+          </div>
+          <div class="chat-close-btn" onclick="closeChatWithCollector()">
+            <i data-lucide="x" style="width:16px;height:16px;"></i>
+          </div>
+        </div>
+        
+        <div class="chat-messages-container" id="chat-messages">
+          <!-- Bubbles populated in JS -->
+        </div>
+
+        <div class="chat-input-bar">
+          <input type="text" class="chat-input" id="chat-input-field" placeholder="Type a message to Kuya Ben..." onkeydown="if(event.key==='Enter') sendChatMessage()">
+          <button class="chat-send-btn" onclick="sendChatMessage()">
+            <i data-lucide="send" style="width:16px;height:16px;"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         INTERACTIVE OVERLAY: MAP MODAL
+         ========================================== -->
+    <div id="map-modal" class="modal-overlay" onclick="closeMapOnOverlayClick(event)">
+      <div class="chat-modal-content" style="height:60%;">
+        <div class="chat-header">
+          <h4 style="font-weight:700;"><i data-lucide="map-pin" style="vertical-align:middle; margin-right:6px; color:var(--accent-blue);"></i>Nearby Recyclable Shops</h4>
+          <div class="chat-close-btn" onclick="closeMapModal()">
+            <i data-lucide="x" style="width:16px;height:16px;"></i>
+          </div>
+        </div>
+        <div class="screen-content" style="padding:16px;">
+          <div class="map-placeholder">
+            <!-- Pin 1 -->
+            <div class="map-pin-sim" style="top:40px; left:80px;" onclick="selectShopPin('Central Scrap Center', '₱20/kg plastics, ₱330/kg copper')">
+              <i data-lucide="map-pin" style="fill:#D93025;"></i>
+              <div class="map-pin-label">Central Scrap</div>
+            </div>
+            <!-- Pin 2 -->
+            <div class="map-pin-sim" style="top:120px; left:220px;" onclick="selectShopPin('Diliman Eco-Depot', '₱19/kg plastics, ₱70/kg aluminum')">
+              <i data-lucide="map-pin" style="fill:#D93025;"></i>
+              <div class="map-pin-label">Diliman Eco-Depot</div>
+            </div>
+            <!-- Pin 3 -->
+            <div class="map-pin-sim" style="top:80px; left:280px;" onclick="selectShopPin('Kamuning Junk Yard', '₱350/kg copper, ₱10/kg paper')">
+              <i data-lucide="map-pin" style="fill:#D93025;"></i>
+              <div class="map-pin-label">Kamuning Junk</div>
+            </div>
+          </div>
+          <div class="card" id="shop-details-box" style="margin-top:14px; padding:12px; background-color:var(--accent-blue-light); border-color:#B4D2FF; display:none;">
+            <h5 id="shop-detail-name" style="font-weight:700; font-size:13px; color:var(--accent-blue);">Kamuning Junk Yard</h5>
+            <p id="shop-detail-rates" style="font-size:11px; margin-top:2px; color:var(--neutral-slate);">Rates: ₱350/kg copper, ₱10/kg paper</p>
+          </div>
+          <p style="font-size:11px; color:var(--neutral-muted); margin-top:8px; text-align:center;">Click pins on the map to view shop buying rates</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         INTERACTIVE OVERLAY: ANALYTICS MODAL (Weekend Surge)
+         ========================================== -->
+    <div id="analytics-modal" class="modal-overlay" onclick="closeAnalyticsOnOverlayClick(event)">
+      <div class="chat-modal-content" style="height:55%;">
+        <div class="chat-header">
+          <h4 style="font-weight:700;"><i data-lucide="trending-up" style="vertical-align:middle; margin-right:6px; color:var(--primary-color);"></i>Market Price Analytics</h4>
+          <div class="chat-close-btn" onclick="closeAnalyticsModal()">
+            <i data-lucide="x" style="width:16px;height:16px;"></i>
+          </div>
+        </div>
+        <div class="screen-content" style="padding:16px;">
+          <h5 style="font-weight:700; font-size:13px; margin-bottom:4px;">Weekly Price Projection (PET Bottles)</h5>
+          <p style="font-size:11px; color:var(--neutral-slate); margin-bottom:12px;">Simulated trend for plastics. Weekend surge highlights premium price increases.</p>
+          
+          <div class="chart-container">
+            <div class="chart-bar-sim" style="height: 40%;" data-val="₱17.3">
+              <span class="chart-label-sim">Mon</span>
+            </div>
+            <div class="chart-bar-sim" style="height: 45%;" data-val="₱17.5">
+              <span class="chart-label-sim">Tue</span>
+            </div>
+            <div class="chart-bar-sim" style="height: 50%;" data-val="₱17.8">
+              <span class="chart-label-sim">Wed</span>
+            </div>
+            <div class="chart-bar-sim" style="height: 60%;" data-val="₱18.1">
+              <span class="chart-label-sim">Thu</span>
+            </div>
+            <div class="chart-bar-sim" style="height: 70%;" data-val="₱18.5">
+              <span class="chart-label-sim">Fri</span>
+            </div>
+            <div class="chart-bar-sim" style="height: 90%; background-color:var(--primary-color);" data-val="₱19.4">
+              <span class="chart-label-sim" style="color:var(--primary-color); font-weight:800;">Sat*</span>
+            </div>
+          </div>
+          <p style="font-size:11px; color:var(--primary-color); font-weight:700; text-align:center; margin-top:20px;">
+            ⚠️ Saturday shows +5.0% price surge!
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- GLOBAL BOTTOM NAVIGATION (matches Image 2 & 4: toggled on dashboard views) -->
+    <nav class="bottom-nav" id="global-bottom-nav" style="display:none;">
+      <a class="nav-item active" onclick="navigateToTab('home', this)">
+        <div class="nav-icon-container">
+          <i data-lucide="home"></i>
+        </div>
+        Home
+      </a>
+      <a class="nav-item" onclick="navigateToTab('markets', this)">
+        <div class="nav-icon-container">
+          <i data-lucide="trending-up"></i>
+        </div>
+        Markets
+      </a>
+      <a class="nav-item" onclick="navigateToTab('history', this)">
+        <div class="nav-icon-container">
+          <i data-lucide="history"></i>
+        </div>
+        History
+      </a>
+      <a class="nav-item" onclick="navigateToTab('account', this)">
+        <div class="nav-icon-container">
+          <i data-lucide="user"></i>
+        </div>
+        Account
+      </a>
+    </nav>
+
+    <!-- iOS Home Indicator -->
+    <div class="device-home-indicator"></div>
+  </div><!-- /device-container -->
+
+  
+  <!-- Main JavaScript Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
